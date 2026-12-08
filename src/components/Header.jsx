@@ -21,16 +21,28 @@ function usePopover() {
     return { open, setOpen, ref };
 }
 
+/** Keeps a popover mounted while it animates out. */
+function usePresence(open, ms = 140) {
+    const [mounted, setMounted] = useState(open);
+    useEffect(() => {
+        if (open) { setMounted(true); return undefined; }
+        const t = setTimeout(() => setMounted(false), ms);
+        return () => clearTimeout(t);
+    }, [open, ms]);
+    return { mounted: open || mounted, state: open ? 'open' : 'closing' };
+}
+
 function AppSwitcher({ apps }) {
     const { open, setOpen, ref } = usePopover();
+    const { mounted, state } = usePresence(open);
     const { accountUrl, status } = useAuth();
     return (
         <div className="pop" ref={ref}>
             <button className="icon-btn" aria-label="Trails apps" aria-expanded={open} onClick={() => setOpen(!open)}>
                 <GridIcon/>
             </button>
-            {open && (
-                <div className="pop-panel switcher" role="menu">
+            {mounted && (
+                <div className="pop-panel switcher" data-state={state} role="menu">
                     <div className="switcher-grid">
                         {apps.map((app) => (
                             <a key={app.id} href={app.url} target="_blank" rel="noopener" className="switcher-app" role="menuitem"
@@ -52,14 +64,15 @@ function AppSwitcher({ apps }) {
 
 function UserMenu() {
     const { open, setOpen, ref } = usePopover();
+    const { mounted, state } = usePresence(open);
     const { profile, accountUrl, signOut } = useAuth();
     return (
         <div className="pop" ref={ref}>
             <button className="avatar" aria-label="Your account" aria-expanded={open} onClick={() => setOpen(!open)}>
                 {profile.picture ? <img src={profile.picture} alt=""/> : initials(profile)}
             </button>
-            {open && (
-                <div className="pop-panel user-panel" role="menu">
+            {mounted && (
+                <div className="pop-panel user-panel" data-state={state} role="menu">
                     <div className="user-head">
                         <div className="avatar avatar-lg">
                             {profile.picture ? <img src={profile.picture} alt=""/> : initials(profile)}

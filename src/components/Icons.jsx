@@ -55,6 +55,11 @@ const glyphs = {
             <path d="M14 14.5v3.5"/>
         </g>
     ),
+    cloud: (
+        <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 20.5h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 8.6 12.6 4 4 0 0 0 9 20.5z"/>
+        </g>
+    ),
     app: (
         <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
             <rect x="6" y="6" width="16" height="16" rx="4"/>

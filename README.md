@@ -18,8 +18,11 @@ npm install
 npm run dev
 ```
 
-To try sign-in against another provider, put a `public/config.local.json` next to `config.json` (git-ignored; used
-only on localhost).
+Sign-in is **off for now** (`auth.enabled: false` in `config.json` and `config.dev.json`; Keycloak and SSO are on hold).
+When it is on: on localhost, sign-in goes to the **dev Keycloak** (`http://localhost:8180`, realm `trails`), never to
+auth.trails.click: `public/config.dev.json` is laid over `config.json`. Start the dev Keycloak first, from
+`trails-platform/keycloak` (see its `compose.dev.yaml`). For your own overrides, add `public/config.local.json`
+(git-ignored); it wins over both.
 
 ## Sign-in provider setup
 

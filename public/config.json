@@ -6,7 +6,7 @@
     "owner": "Trails Labs"
   },
   "auth": {
-    "enabled": true,
+    "enabled": false,
     "issuer": "https://auth.trails.click/realms/trails",
     "clientId": "trails-home",
     "scope": "openid profile email",
@@ -72,6 +72,17 @@
       "accent": "#64748b",
       "status": "live",
       "sso": false
+    },
+    {
+      "id": "cloud-trails",
+      "name": "Cloud Trails",
+      "url": "https://cloud.trails.click",
+      "tagline": "Your files, at home",
+      "description": "Photos and files on our own server, shared with the people you choose.",
+      "icon": "cloud",
+      "accent": "#0e8fb8",
+      "status": "soon",
+      "sso": true
     }
   ]
 }

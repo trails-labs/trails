@@ -1,0 +1,10 @@
+{
+  "auth": {
+    "enabled": false,
+    "issuer": "http://localhost:8180/realms/trails",
+    "clientId": "trails-home",
+    "scope": "openid profile email",
+    "accountUrl": "http://localhost:8180/realms/trails/account",
+    "signUp": true
+  }
+}

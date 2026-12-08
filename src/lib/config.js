@@ -1,5 +1,6 @@
 // Runtime config: /config.json. A self-hoster edits that one file (name, apps, OIDC provider) without rebuilding.
-// For local testing, /config.local.json (git-ignored) wins when present.
+// On localhost, /config.dev.json is laid over it (sign-in goes to the dev Keycloak on localhost:8180, never prod),
+// then /config.local.json (git-ignored, optional) for your own overrides. Each replaces whole top-level keys.
 
 let cached;
 
@@ -11,6 +12,10 @@ export async function loadConfig() {
         if (!res.ok) throw new Error(`${path}: ${res.status}`);
         return res.json();
     };
-    cached = (local && await tryLoad('/config.local.json').catch(() => null)) || await tryLoad('/config.json');
+    const base = await tryLoad('/config.json');
+    const over = local
+        ? await Promise.all(['/config.dev.json', '/config.local.json'].map((p) => tryLoad(p).catch(() => ({}))))
+        : [];
+    cached = Object.assign(base, ...over);
     return cached;
 }

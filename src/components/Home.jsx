@@ -1,45 +1,11 @@
-import { useMemo } from 'react';
 import { displayName, useAuth } from '../lib/auth.jsx';
-import { greeting, reducedMotion, usePointerGlow, useReveal, useRotatingWord } from '../lib/ui.js';
+import { greeting, usePointerGlow, useReveal, useRotatingWord } from '../lib/ui.js';
 import { AuthButtons } from './Header.jsx';
 import { AppGlyph, Arrow, FeatureIcon, TrailsMark } from './Icons.jsx';
 
 const WORDS = ['life', 'money', 'memories', 'family', 'curiosity'];
 
 /** Long curved trails across the hero, after the Trails mark: they draw in, then small lights travel along them. */
-function HeroTrails() {
-    const paths = [
-        'M-60 640 C 260 520, 520 330, 820 250 S 1340 150, 1560 60',
-        'M-60 700 C 320 600, 600 420, 900 330 S 1380 230, 1560 150',
-        'M-60 760 C 380 690, 700 520, 980 420 S 1420 320, 1560 250'
-    ];
-    const moving = !reducedMotion();
-    return (
-        <svg className="hero-trails" viewBox="0 0 1500 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-                <linearGradient id="trail-g" x1="0" x2="1">
-                    <stop offset="0" style={{ stopColor: 'var(--trail-a)', stopOpacity: 0 }}/>
-                    <stop offset=".45" style={{ stopColor: 'var(--trail-b)' }}/>
-                    <stop offset="1" style={{ stopColor: 'var(--trail-a)', stopOpacity: 0 }}/>
-                </linearGradient>
-            </defs>
-            {paths.map((d, i) => (
-                <g key={d}>
-                    <path id={`trail-${i}`} d={d} className="trail" style={{ animationDelay: `${0.25 + i * 0.22}s` }}/>
-                    {moving && (
-                        <circle r={i === 1 ? 3.2 : 2.4} className="trail-light">
-                            <animateMotion dur={`${9 + i * 2.5}s`} begin={`${1.6 + i * 1.3}s`} repeatCount="indefinite"
-                                           rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-                                <mpath href={`#trail-${i}`}/>
-                            </animateMotion>
-                        </circle>
-                    )}
-                </g>
-            ))}
-        </svg>
-    );
-}
-
 function RotatingWord() {
     const { word, index } = useRotatingWord(WORDS);
     return (
@@ -56,7 +22,6 @@ function Hero({ site, apps }) {
     return (
         <section className="hero">
             <div className="hero-light" aria-hidden="true"/>
-            <HeroTrails/>
             <div className="hero-inner">
                 {signedIn ? (
                     <>
@@ -103,32 +68,17 @@ function Hero({ site, apps }) {
     );
 }
 
-/** A tiny picture for the featured card: a trail of moments in the app's colour. */
-function FeatureArt() {
-    return (
-        <svg className="feature-art" viewBox="0 0 320 140" aria-hidden="true">
-            <path d="M10 120 C 80 120, 110 40, 180 46 S 280 80, 312 18" className="feature-path"/>
-            {[[10, 120], [92, 92], [180, 46], [252, 58], [312, 18]].map(([x, y], i) => (
-                <g key={x} className="feature-node" style={{ '--i': i }}>
-                    <circle cx={x} cy={y} r="10" className="feature-halo"/>
-                    <circle cx={x} cy={y} r="4.5"/>
-                </g>
-            ))}
-        </svg>
-    );
-}
-
-function AppCard({ app, featured, index }) {
-    const ref = usePointerGlow(featured ? 2.5 : 4);
+function AppCard({ app, index }) {
+    const ref = usePointerGlow(4);
     const soon = app.status !== 'live';
     const Tag = soon ? 'div' : 'a';
     return (
-        <Tag ref={ref} className={`app-card ${soon ? 'is-soon' : ''} ${featured ? 'is-featured' : ''}`}
+        <Tag ref={ref} className={`app-card ${soon ? 'is-soon' : ''}`}
              style={{ '--app': app.accent, '--i': index }} data-reveal=""
              {...(soon ? {} : { href: app.url, target: '_blank', rel: 'noopener', 'data-trails-click': `app:${app.id}` })}>
             <span className="card-glow" aria-hidden="true"/>
             <div className="app-top">
-                <span className="app-icon"><AppGlyph app={app} size={featured ? 30 : 26}/></span>
+                <span className="app-icon"><AppGlyph app={app} size={26}/></span>
                 <span className="badges">
                     {app.sso && <span className="badge">Trails account</span>}
                     {soon && <span className="badge badge-soon">Coming soon</span>}
@@ -139,14 +89,12 @@ function AppCard({ app, featured, index }) {
                 <p className="app-tagline">{app.tagline}</p>
                 <p className="app-desc">{app.description}</p>
             </div>
-            {featured && <FeatureArt/>}
             <span className="app-go">{soon ? 'On its way' : <>Open <Arrow/></>}</span>
         </Tag>
     );
 }
 
 function Apps({ apps }) {
-    const featuredId = useMemo(() => apps.find((a) => a.status === 'live' && a.sso)?.id, [apps]);
     return (
         <section className="section" id="apps">
             <div className="section-head" data-reveal="">
@@ -156,7 +104,7 @@ function Apps({ apps }) {
                     connects them.</p>
             </div>
             <div className="app-grid">
-                {apps.map((app, i) => <AppCard key={app.id} app={app} index={i} featured={app.id === featuredId}/>)}
+                {apps.map((app, i) => <AppCard key={app.id} app={app} index={i}/>)}
             </div>
         </section>
     );

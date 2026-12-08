@@ -93,7 +93,10 @@ export function AuthProvider({ auth, children }) {
     const value = useMemo(() => ({
         ...state,
         profile: state.user?.profile ?? null,
-        accountUrl: auth?.accountUrl || null,
+        // referrer + referrer_uri make Keycloak's account page show a "Back to Trails" link.
+        accountUrl: auth?.accountUrl
+            ? `${auth.accountUrl}?referrer=${encodeURIComponent(auth.clientId || 'trails-home')}&referrer_uri=${encodeURIComponent(location.origin + '/')}`
+            : null,
         signUpEnabled: auth?.signUp !== false,
         signIn, signUp, signOut
     }), [state, auth, signIn, signUp, signOut]);
