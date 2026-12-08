@@ -3,7 +3,7 @@
 The home page of [trails.click](https://trails.click): the Trails app catalog and the one Trails sign-in.
 
 - **React 19 + Vite**, a static multi-page site (home, `/privacy/`, `/legal/`). GitHub Pages builds and publishes it
-  from `master` (`.github/workflows/pages.yml`).
+  from `master` (`.github/workflows/publish-site.yml`).
 - **Sign-in with any OIDC provider** (Keycloak for Trails): Authorization Code + PKCE from the browser. The page calls no
   API, so the token only shows who you are; it lives in memory. Each visit checks the provider's session quietly in a
   hidden frame (`/auth/silent.html`), so a signed-in person is recognised without a prompt.
