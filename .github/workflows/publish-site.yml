@@ -1,4 +1,4 @@
-name: Publish trails.click
+name: Publish site
 
 on:
   push:
