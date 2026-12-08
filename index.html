@@ -2,87 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="icon" href="/assets/images/trails-logo.jpg" type="image/png">
-    <title>Home | Trails Labs</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <link href="assets/css/index/styles.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Trails — one account for all your trails</title>
+    <meta name="description" content="Trails is a small family of personal apps: Life Trails, Money Trails and more, with one sign-in."/>
+    <script>try{var t=localStorage.getItem('trails-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)"/>
+    <meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)"/>
+    <link rel="icon" type="image/svg+xml" href="/brand/trails-mark.svg"/>
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png"/>
+    <meta property="og:title" content="Trails — one account for all your trails"/>
+    <meta property="og:description" content="Trails is a small family of personal apps: Life Trails, Money Trails and more, with one sign-in."/>
+    <meta property="og:image" content="https://trails.click/brand/trails-og.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 </head>
 <body>
-<div class="page-wrapper">
-    <header>
-        <div class="header-container">
-            <img src="assets/images/trails-logo.jpg" alt="Trails" class="trails-logo"/>
-            <div class="header-text">
-                <h1>Welcome to Trails</h1>
-                <p>Personal projects on Soil Collections, Finance Management, Cloud Solutions, Games, Life Documentation, and Password Management — unified by
-                    curiosity.</p>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <div class="card">
-            <div class="card-img">
-                <img src="assets/images/soil-trails.png" alt="Soil Trails Logo"
-                     class="card-st"/>
-            </div>
-            <h2>Soil Trails</h2>
-            <p>Documenting soil samples across India with GPS, time, and insights. A personal hobby project for
-                education and exploration.</p>
-            <a href="https://soil.trails.click" target="_blank" data-trails-click="soil-trails">Explore &rarr;</a>
-        </div>
-        <div class="card">
-            <div class="card-img">
-                <img src="assets/images/money-trails-logo.png" alt="Money Trails Logo" class="card-mt"/>
-            </div>
-            <h2>Money Trails</h2>
-            <!--<h4 style="margin-top: -8px;">(Coming Soon...)</h4>-->
-            <p>Track your investments, get insights, and manage portfolios securely with your personal finance
-                assistant.</p>
-            <a href="https://money.trails.click" target="_blank" data-trails-click="money-trails">Get Started &rarr;</a>
-        </div>
-        <div class="card">
-            <div class="card-img">
-                <img src="assets/images/cloud-trails-logo.png" alt="Cloud Trails Logo" class="card-ct"/>
-            </div>
-            <h2>Cloud Trails</h2>
-            <p>Personal cloud platform for storing contents, document, access, storage and syncing across devices.</p>
-            <a href="https://cloud.trails.click" target="_blank" data-trails-click="cloud-trails">Access &rarr;</a>
-        </div>
-        <div class="card">
-            <div class="card-img">
-                <img src="assets/images/trails-vault.png" alt="Trails Vault Logo" class="card-tv"/>
-            </div>
-            <h2>Trails Vault</h2>
-            <p>Personal password manager built on Vaultwarden. Secure, self-hosted password management for storing and managing your credentials.</p>
-            <a href="https://vault.trails.click" target="_blank" data-trails-click="trails-vault">Open Vault &rarr;</a>
-        </div>
-        <div class="card">
-            <div class="card-img">
-                <img src="assets/images/play-trails.png" alt="Play Trails Logo" class="card-pt"/>
-            </div>
-            <h2>Play Trails</h2>
-            <p>A collection of fun, engaging, and entertaining browser-based games. From puzzles to memory games to word games — games for everyone!</p>
-            <a href="https://play.trails.click" target="_blank" data-trails-click="play-trails">Play Now &rarr;</a>
-        </div>
-        <div class="card">
-            <div class="card-img">
-                <img src="assets/images/life-trails.png" alt="Life Trails Logo" class="card-lt"/>
-            </div>
-            <h2>Life Trails</h2>
-            <h4 style="margin-top: -8px;">(Coming Soon...)</h4>
-            <p>Document your life events chronologically and build your family tree. A professional self-hosted web application for preserving your legacy.</p>
-            <a href="https://life.trails.click" target="_blank" data-trails-click="life-trails">Learn More &rarr;</a>
-        </div>
-    </main>
-
-    <footer>
-        <a href="/privacy" target="_blank">Privacy Policy</a>
-        <a href="/legal" target="_blank">Legal Notice</a>
-        <a href="/docs" target="_blank">Documents</a>
-    </footer>
-</div>
-<script type="module" src="./js/analytics.js" data-trails-app="trails-home"></script>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

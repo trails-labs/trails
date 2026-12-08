@@ -1,0 +1,77 @@
+{
+  "site": {
+    "name": "Trails",
+    "tagline": "Your life, your money, your memories — on trails you own.",
+    "contactEmail": "hi@trails.click",
+    "owner": "Trails Labs"
+  },
+  "auth": {
+    "enabled": true,
+    "issuer": "https://auth.trails.click/realms/trails",
+    "clientId": "trails-home",
+    "scope": "openid profile email",
+    "accountUrl": "https://auth.trails.click/realms/trails/account",
+    "signUp": true
+  },
+  "analytics": {
+    "url": "https://visits.trails.click",
+    "app": "trails-home"
+  },
+  "apps": [
+    {
+      "id": "life-trails",
+      "name": "Life Trails",
+      "url": "https://life.trails.click",
+      "tagline": "Your life, in order",
+      "description": "Moments, milestones and photos on one timeline, with your family tree and the people who matter.",
+      "icon": "life",
+      "accent": "#2453d4",
+      "status": "live",
+      "sso": true
+    },
+    {
+      "id": "money-trails",
+      "name": "Money Trails",
+      "url": "https://money.trails.click",
+      "tagline": "See all your money",
+      "description": "Import your CAS statement and see every mutual fund, stock and expense in one calm portfolio.",
+      "icon": "money",
+      "accent": "#0f9d6b",
+      "status": "soon",
+      "sso": true
+    },
+    {
+      "id": "soil-trails",
+      "name": "Soil Trails",
+      "url": "https://soil.trails.click",
+      "tagline": "Soil from across India",
+      "description": "A field collection of soil samples, each with its place, date and notes.",
+      "icon": "soil",
+      "accent": "#b7742f",
+      "status": "live",
+      "sso": false
+    },
+    {
+      "id": "play-trails",
+      "name": "Play Trails",
+      "url": "https://play.trails.click",
+      "tagline": "Games and talk",
+      "description": "Small browser games and a forum for tech chat.",
+      "icon": "play",
+      "accent": "#8b5cf6",
+      "status": "live",
+      "sso": false
+    },
+    {
+      "id": "trails-vault",
+      "name": "Trails Vault",
+      "url": "https://vault.trails.click",
+      "tagline": "Passwords, kept close",
+      "description": "A self-hosted password manager built on Vaultwarden. It has its own sign-in.",
+      "icon": "vault",
+      "accent": "#64748b",
+      "status": "live",
+      "sso": false
+    }
+  ]
+}

@@ -1,75 +1,53 @@
-# 🌐 Trails Labs
+# Trails home
 
-Welcome to the central landing site for **Trails Labs**, a collection of personal, educational, and hobby projects focused on cloud storage, financial tracking, environmental documentation, games, life documentation, and password management.  
-Hosted at 👉 [https://trails.click](https://trails.click)
+The home page of [trails.click](https://trails.click): the Trails app catalog and the one Trails sign-in.
 
----
+- **React 19 + Vite**, a static multi-page site (home, `/privacy/`, `/legal/`). GitHub Pages builds and publishes it
+  from `master` (`.github/workflows/pages.yml`).
+- **Sign-in with any OIDC provider** (Keycloak for Trails): Authorization Code + PKCE from the browser. The page calls no
+  API, so the token only shows who you are; it lives in memory. Each visit checks the provider's session quietly in a
+  hidden frame (`/auth/silent.html`), so a signed-in person is recognised without a prompt.
+  **Create account** asks the provider for its sign-up page (`prompt=create`).
+- **Everything that differs per install is in `public/config.json`**: name, contact, sign-in provider, analytics and
+  the app tiles. No rebuild needed to change it.
 
-## 📌 Projects
+## Run locally
 
-### 🧪 [Soil Trails](https://soil.trails.click)
-Documenting soil samples from across India — with location, date, and personal notes.  
-A field hobby project aimed at promoting environmental curiosity and local data collection.
+```sh
+npm install
+npm run dev
+```
 
-### 💰 [Money Trails](https://money.trails.click)
-Your personal investment companion.  
-Track portfolios, analyze insights, and stay informed — securely and smartly.  
-Frontend is hosted on GitHub, while backend runs on a personal server.
+To try sign-in against another provider, put a `public/config.local.json` next to `config.json` (git-ignored; used
+only on localhost).
 
-### ☁️ [Cloud Trails](https://cloud.trails.click)
-A self-hosted Nextcloud instance for private, secure cloud storage and personal file management.
+## Sign-in provider setup
 
-### 🔐 [Trails Vault](https://vault.trails.click)
-Personal password manager built on Vaultwarden.  
-Secure, self-hosted password management for storing and managing your credentials.
+One public OIDC client:
 
-### 🎮 [Play Trails](https://play.trails.click)
-A collection of fun, engaging, and entertaining browser-based games.  
-From puzzles to memory games to word games — games for everyone!
+| Setting | Value |
+|---|---|
+| Client id | `trails-home` (or `auth.clientId`) |
+| Client type | public, standard flow (code) with PKCE S256 |
+| Redirect URIs | `https://trails.click/`, `https://trails.click/auth/silent.html` |
+| Post-logout redirect | `https://trails.click/` |
+| Web origins | `https://trails.click` |
 
-### 🌲 [Life Trails](https://life.trails.click) *(Coming Soon)*
-A professional self-hosted web application for documenting life events chronologically and building family trees.  
-Document your journey, preserve your legacy.
+The provider must allow its pages in a frame from the home page's site for the quiet check (Keycloak: same site,
+works by default). If it cannot be reached, the page says sign-in is paused and the apps still open.
 
----
+## Self-host
 
-## 🛡️ Legal and Privacy
+```sh
+docker build -t trails-home .
+docker run -p 8080:80 -v $PWD/my-config.json:/usr/share/nginx/html/config.json:ro trails-home
+```
 
-This repo also hosts the common legal documents for all Trails projects:
+## config.json
 
-- [Privacy Policy](https://trails.click/privacy.html)
-- [Legal Notice](https://trails.click/legal.html)
-
----
-
-## 🛠️ Tech Stack
-
-- **Static Site:** GitHub Pages
-- **Frontend (Money Trails, Soil Trails, Play Trails):** React, HTML/CSS, Vanilla JavaScript
-- **Backend (Money Trails, Cloud Trails, Trails Vault):** Spring Boot + Custom Server + Nextcloud + Vaultwarden
-- **DNS Management:** Cloudflare
-- **Design:** Minimalist dark theme with card-based layout
-
----
-
-## 📂 Repository Structure
-| File / Folder        | Description                              |
-|----------------------|------------------------------------------|
-| `index.html`         | Landing page with links to all projects  |
-| `privacy/index.html` | Unified privacy policy                   |
-| `legal/index.html`   | Legal disclaimer and project usage terms |
-| `docs/index.html`    | All Documents root                       |
-| `assets/`            | Logo and css                             |
-| `CNAME`              | GitHub Pages custom domain config        |
-
----
-
-## 📬 Contact
-
-For questions or contributions (currently private projects), please contact:  
-📧 Official: [hi@trails.click](mailto:hi@trails.click)  
-👨‍💻 Developer: [soumen@trails.click](mailto:soumen@trails.click)
-
----
-
-> This is a personal, non-commercial initiative built for learning, experimentation, and fun.
+| Key | Meaning |
+|---|---|
+| `site` | `name`, `tagline`, `contactEmail`, `owner` |
+| `auth` | `enabled`, `issuer`, `clientId`, `scope`, `accountUrl` (Manage account link), `signUp` (show Create account) |
+| `analytics` | `url` and `app` for Trails Analytics; leave out to turn off |
+| `apps[]` | `id`, `name`, `url`, `tagline`, `description`, `icon` (`life`, `money`, `soil`, `play`, `vault`) or `iconUrl`, `accent`, `status` (`live` / `soon`), `sso` (uses the Trails account) |
